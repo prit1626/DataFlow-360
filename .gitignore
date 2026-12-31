@@ -1,0 +1,120 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg
+*.egg-info/
+dist/
+build/
+eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+share/python-wheels/
+.installed.cfg
+pip-log.txt
+pip-delete-this-directory.txt
+MANIFEST
+
+# Testing & Quality
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+.tox/
+.nox/
+.mypy_cache/
+.ruff_cache/
+.hypothesis/
+
+# Jupyter Notebook
+.ipynb_checkpoints/
+
+# Virtual Environments
+.venv/
+venv/
+env/
+ENV/
+venv.bak/
+env.bak/
+.python-version
+
+# IDEs & Editors
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+.spyderproject
+.spyproject
+.ropeproject
+*.swp
+*.swo
+*~
+
+# Environment Variables & Secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.crt
+*.p12
+secrets/
+
+# AWS Credentials & Config
+.aws/
+credentials
+*credentials*.csv
+*accessKeys*.csv
+*.aws
+aws-credentials*
+
+# Datasets & Medallion Layers
+data/raw/*
+data/bronze/*
+data/silver/*
+data/gold/*
+!data/raw/instacart/
+data/raw/instacart/*
+!data/**/.gitkeep
+*.csv
+*.tsv
+*.parquet
+*.orc
+*.avro
+*.feather
+*.zip
+*.tar
+*.tar.gz
+*.gz
+*.db
+*.sqlite
+*.sqlite3
+
+# Spark / Hadoop / Java Artifacts
+spark-warehouse/
+metastore_db/
+derby.log
+*.crc
+_SUCCESS
+*.jar
+
+# Logs & Temporary Files
+*.log
+logs/
+tmp/
+temp/
+
+# OS Files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+desktop.ini
