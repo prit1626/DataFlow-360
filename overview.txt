@@ -1,0 +1,621 @@
+DATAFLOW 360
+An End-to-End E-Commerce Data Engineering & Analytics Platform
+PROJECT OVERVIEW, AIM, PHASES AND IMPLEMENTATION PROCEDURE
+
+======================================================================
+1. PROJECT OVERVIEW
+======================================================================
+
+DataFlow 360 is an end-to-end data engineering and analytics project that
+uses the Instacart Market Basket Analysis dataset to demonstrate how
+e-commerce-style transactional data can be ingested, stored, processed,
+transformed and analysed through a structured data pipeline.
+
+The project follows the Medallion Architecture, consisting of Bronze,
+Silver and Gold data layers. Raw source files are first ingested into the
+Bronze layer, then cleaned and validated in the Silver layer, and finally
+transformed into business-oriented analytical datasets in the Gold layer.
+
+The project is designed to demonstrate practical data engineering
+concepts using Python, PySpark, Parquet, AWS S3, AWS Glue, Snowflake,
+SQL and Streamlit. The implementation will begin locally and then
+integrate cloud services where access, permissions and budget allow.
+
+The Instacart dataset contains information such as orders, users,
+products, aisles, departments and previously purchased products. It
+supports analysis of product demand, order patterns and reorder
+behaviour.
+
+DATA SCOPE AND LIMITATIONS
+- The core implementation uses the Instacart dataset as one connected
+  source ecosystem.
+- The source dataset does not provide actual payment transactions,
+  product prices, shipping details or clickstream events.
+- Any streaming extension will use clearly labelled simulated events;
+  it will not be presented as original Instacart clickstream data.
+- Calendar dates must not be invented because the dataset provides
+  relative order timing attributes rather than actual order dates.
+
+======================================================================
+2. PROJECT AIM
+======================================================================
+
+The main aim is to design and implement a scalable, structured and
+demonstrable data engineering pipeline that converts raw Instacart data
+into reliable analytical datasets and makes the resulting insights
+available through a data warehouse and dashboard.
+
+The project aims to:
+
+1. Understand and inspect a real-world, multi-file e-commerce dataset.
+2. Build a repeatable data ingestion process using Python and PySpark.
+3. Implement Bronze, Silver and Gold layers using Medallion Architecture.
+4. Store data efficiently in Parquet format.
+5. Use AWS S3 as cloud object storage for the data lake.
+6. Apply data cleaning, validation, transformation and integration using
+   PySpark and Spark SQL.
+7. Create analytical Gold datasets for business questions.
+8. Load suitable analytical data into Snowflake.
+9. Design a dimensional data model using fact and dimension tables.
+10. Write SQL queries for business analysis.
+11. Build an interactive dashboard using Streamlit and Plotly.
+12. Test the pipeline and document its architecture, execution and results.
+
+======================================================================
+3. TECHNOLOGY STACK AND PURPOSE
+======================================================================
+
+Python:
+Used for project utilities, data inspection, ingestion and supporting
+scripts.
+
+PySpark / Apache Spark:
+Used for distributed-style data processing, transformations, joins and
+large dataset handling.
+
+Apache Parquet:
+Columnar storage format used for efficient storage and analytical reads.
+
+Medallion Architecture:
+Organises data into Bronze (raw), Silver (cleaned) and Gold
+(analytics-ready) layers.
+
+AWS S3:
+Cloud object storage for the data lake and the Bronze, Silver and Gold
+data locations.
+
+AWS Glue:
+Managed data integration service that can run Spark ETL jobs and
+maintain metadata through the Glue Data Catalog. Its use depends on
+account permissions and cost approval.
+
+Snowflake:
+Cloud data warehouse for storing analytical data and running SQL
+workloads.
+
+SQL:
+Used for data modelling, validation and analytical queries.
+
+Streamlit and Plotly:
+Used to build an interactive dashboard for visualising business insights.
+
+Optional advanced technologies:
+- Apache Kafka and Spark Structured Streaming: simulated event-streaming
+  extension.
+- Apache Airflow: workflow orchestration extension.
+
+The optional technologies are not prerequisites for the first working
+version of the project.
+
+======================================================================
+4. DATASET AND SOURCE TABLES
+======================================================================
+
+The expected canonical Instacart files are:
+
+1. orders.csv
+   Contains order-level information, including order_id, user_id,
+   order_number, order_dow, order_hour_of_day and
+   days_since_prior_order.
+
+2. order_products__prior.csv
+   Contains product lines from prior orders, including order_id,
+   product_id, add_to_cart_order and reordered.
+
+3. order_products__train.csv
+   Contains product lines for the training portion of the dataset.
+
+4. products.csv
+   Contains product information and aisle_id / department_id references.
+
+5. aisles.csv
+   Contains aisle identifiers and aisle names.
+
+6. departments.csv
+   Contains department identifiers and department names.
+
+The actual local filenames must be checked before implementation. If
+files have been renamed, document the mapping rather than assuming that
+the canonical filenames exist.
+
+Main logical relationships:
+
+orders.order_id
+    joins to
+order_products.order_id
+
+order_products.product_id
+    joins to
+products.product_id
+
+products.aisle_id
+    joins to
+aisles.aisle_id
+
+products.department_id
+    joins to
+departments.department_id
+
+The dataset's exact columns and relationships must be verified during
+the inspection phase.
+
+======================================================================
+5. TARGET PROJECT ARCHITECTURE
+======================================================================
+
+Instacart CSV files
+       |
+       v
+Python / PySpark ingestion
+       |
+       v
+BRONZE LAYER
+Raw source data stored in Parquet format
+       |
+       v
+SILVER LAYER
+Cleaned, validated and integrated datasets
+       |
+       v
+GOLD LAYER
+Business-ready analytical datasets and aggregates
+       |
+       v
+SNOWFLAKE DATA WAREHOUSE
+Fact tables, dimension tables and analytical SQL
+       |
+       v
+STREAMLIT DASHBOARD
+KPIs, charts and business insights
+
+AWS S3 is the target cloud storage location for the data lake layers.
+AWS Glue may be used for managed Spark ETL and metadata cataloguing.
+The first implementation should work locally before cloud integration
+is attempted.
+
+======================================================================
+6. PROJECT DIRECTORY STRUCTURE
+======================================================================
+
+DataFlow-360/
+|
+|-- .venv/
+|
+|-- data/
+|   |-- raw/
+|   |   |-- instacart/
+|   |-- bronze/
+|   |-- silver/
+|   |-- gold/
+|
+|-- ingestion/
+|   |-- inspect_dataset.py
+|   |-- ingest_data.py
+|
+|-- spark/
+|   |-- silver_transform.py
+|   |-- gold_transform.py
+|
+|-- sql/
+|   |-- schema.sql
+|   |-- analytics.sql
+|
+|-- analytics/
+|   |-- dashboard.py
+|
+|-- tests/
+|   |-- test_data_quality.py
+|
+|-- docs/
+|   |-- architecture.md
+|
+|-- requirements.txt
+|-- README.md
+|-- .gitignore
+
+The .venv directory is the Python virtual environment. Project folders
+and source files must be created at the project root, not inside .venv.
+Raw datasets, generated Parquet files, credentials and local environment
+files must not be committed to GitHub.
+
+======================================================================
+7. IMPLEMENTATION PHASES
+======================================================================
+
+PHASE 1 - PROJECT SETUP AND VERSION CONTROL
+
+Objective:
+Prepare the development environment and organise the project.
+
+Procedure:
+1. Open the DataFlow-360 project root in Antigravity IDE.
+2. Preserve the existing .venv virtual environment.
+3. Create the project folders and starter files at the project root.
+4. Create or verify the root .gitignore.
+5. Create or update the root README.md.
+6. Verify the Python interpreter points to the project's .venv.
+7. Check Git configuration and repository status.
+8. Connect the local repository to the intended GitHub repository.
+9. Before committing, verify that .venv, datasets, credentials and
+   generated data are ignored.
+10. Make the initial Git commit and push the source structure.
+
+Expected output:
+A clean project structure and a GitHub repository containing source
+code and documentation, but not raw datasets or secrets.
+
+PHASE 2 - DATASET INSPECTION AND UNDERSTANDING
+
+Objective:
+Understand the source files, their schemas, relationships and quality.
+
+Procedure:
+1. Place the downloaded Instacart source files in data/raw/instacart/.
+2. List the actual filenames and file sizes.
+3. Confirm which canonical datasets are available.
+4. Inspect column names and sample records without loading very large
+   files fully into memory unnecessarily.
+5. Identify data types and key columns.
+6. Understand primary-key and foreign-key relationships.
+7. Check missing values and duplicate patterns.
+8. Record row counts and basic profiling information using a
+   memory-conscious method.
+9. Document the findings in the project documentation.
+
+Expected output:
+A dataset inventory, schema notes and a verified understanding of the
+source data.
+
+PHASE 3 - DATA INGESTION AND BRONZE LAYER
+
+Objective:
+Read the raw CSV data and preserve it in the Bronze layer.
+
+Procedure:
+1. Implement ingestion logic in ingestion/ingest_data.py.
+2. Read the source files using a suitable Python / PySpark approach.
+3. Preserve source columns and source-level values.
+4. Add ingestion metadata where appropriate, such as source filename
+   and ingestion timestamp.
+5. Convert the raw CSV data to Parquet.
+6. Write each dataset to its own Bronze location.
+7. Check that output files were created and can be read back.
+8. Record basic ingestion statistics.
+9. After local ingestion works, configure the approved private S3 bucket.
+10. Upload the Bronze outputs to the corresponding S3 prefix.
+
+Expected output:
+A reproducible ingestion process and Bronze Parquet datasets locally,
+with S3 storage added when access is ready.
+
+PHASE 4 - DATA CLEANING AND SILVER LAYER
+
+Objective:
+Create consistent, validated and usable datasets.
+
+Procedure:
+1. Read Bronze datasets using PySpark.
+2. Apply correct data types.
+3. Standardise column names where appropriate.
+4. Check and handle missing values according to documented rules.
+5. Identify duplicates and remove only those that violate the intended
+   data grain.
+6. Validate key uniqueness where expected.
+7. Validate foreign-key references between related datasets.
+8. Join related data where useful.
+9. Create cleaned Silver tables.
+10. Write Silver datasets in Parquet format.
+11. Run data-quality checks and record their results.
+12. Upload Silver outputs to S3 when cloud integration is enabled.
+
+Expected output:
+Clean Silver datasets with documented quality checks.
+
+PHASE 5 - GOLD LAYER AND BUSINESS TRANSFORMATIONS
+
+Objective:
+Create business-ready datasets that answer analytical questions.
+
+Procedure:
+1. Read the validated Silver datasets.
+2. Define the grain and purpose of each Gold dataset.
+3. Create product performance aggregations.
+4. Create department-level demand aggregations.
+5. Create order summaries and basket-size metrics.
+6. Analyse reorder behaviour.
+7. Analyse ordering patterns by hour and day of week.
+8. Create customer ordering-frequency summaries using available fields.
+9. Validate Gold results against the Silver source data.
+10. Save Gold outputs in Parquet format.
+11. Upload Gold outputs to S3 when cloud integration is enabled.
+
+Expected output:
+Reusable analytical datasets for the warehouse and dashboard.
+
+Possible business questions:
+- Which products are most frequently purchased?
+- Which departments have the highest order-line demand?
+- What share of product lines are reorders?
+- What is the average basket size?
+- At what hours and days do customers place more orders?
+- How frequently do users place orders?
+
+Metrics must be calculated from the available source fields. Do not
+describe purchase counts as revenue because the source has no prices.
+
+PHASE 6 - SNOWFLAKE DATA WAREHOUSE AND DIMENSIONAL MODELLING
+
+Objective:
+Load analytical data into Snowflake and demonstrate warehouse design.
+
+Procedure:
+1. Confirm Snowflake account availability and access.
+2. Create a database and the required schemas.
+3. Create a warehouse with cost-conscious settings.
+4. Decide which Gold datasets should be loaded.
+5. Load data using a supported and secure loading method.
+6. Create a fact table at a clearly defined grain, such as one row per
+   order-product line.
+7. Create relevant dimensions such as product, user and order.
+8. Create a date-related dimension only from supported source attributes;
+   do not invent calendar dates.
+9. Define logical key relationships.
+10. Write analytical SQL queries.
+11. Demonstrate SCD Type 2 only with a suitable dimension and a clearly
+    documented change scenario.
+12. Validate Snowflake results against Gold outputs.
+
+Expected output:
+A documented Snowflake warehouse model and working analytical queries.
+
+PHASE 7 - AWS GLUE AND CLOUD INTEGRATION
+
+Objective:
+Demonstrate managed cloud data processing.
+
+Procedure:
+1. Obtain explicit permission to use the AWS account.
+2. Use an approved, least-privilege IAM identity or temporary access.
+3. Confirm the AWS region and budget limits.
+4. Configure a private S3 bucket with public access blocked.
+5. Create Bronze, Silver and Gold prefixes.
+6. Configure AWS Glue Data Catalog database and metadata tables.
+7. If approved, create a Glue Spark ETL job.
+8. Configure the job to read the intended S3 input.
+9. Apply a transformation and write to the correct output prefix.
+10. Verify the job output and catalog metadata.
+11. Monitor usage and stop resources when they are not needed.
+
+Expected output:
+A cloud data lake and, if account permissions and budget permit, a
+working AWS Glue ETL demonstration.
+
+Security and cost:
+- Never use or commit another person's root credentials.
+- Never place access keys or secrets in source code.
+- Keep S3 public access blocked.
+- Use budget alerts and obtain approval before running paid services.
+- AWS Glue jobs and related cloud services may incur charges.
+
+PHASE 8 - DASHBOARD AND VISUALISATION
+
+Objective:
+Present the analytical results through an interactive interface.
+
+Procedure:
+1. Create analytics/dashboard.py using Streamlit.
+2. Read Gold datasets or query Snowflake.
+3. Create KPI summaries.
+4. Create a top-products visualisation.
+5. Create department-demand charts.
+6. Create reorder analysis charts.
+7. Create order-hour and order-day charts.
+8. Add filters where useful.
+9. Validate displayed metrics against source queries.
+10. Run and test the dashboard locally.
+
+Expected output:
+An interactive dashboard showing data-backed Instacart insights.
+
+PHASE 9 - TESTING, DOCUMENTATION AND DEMONSTRATION
+
+Objective:
+Make the project reproducible and ready for review.
+
+Procedure:
+1. Test ingestion and file-reading operations.
+2. Test transformation logic.
+3. Test data-quality rules.
+4. Validate Gold aggregations.
+5. Validate warehouse query results.
+6. Test dashboard behaviour.
+7. Document environment setup and execution commands.
+8. Document architecture and data flow.
+9. Record limitations and assumptions.
+10. Add appropriate screenshots and sample outputs.
+11. Update the GitHub README.
+12. Prepare a demonstration explaining each layer and technology.
+
+Expected output:
+A tested project with documentation, reproducible steps and a
+mentor-ready demonstration.
+
+======================================================================
+8. GOLD DATASETS AND ANALYTICAL MODEL IDEAS
+======================================================================
+
+Potential Gold datasets:
+
+1. gold_product_performance
+   Grain: one row per product.
+   Possible measures: order-line count, reorder count and reorder rate.
+
+2. gold_department_performance
+   Grain: one row per department.
+   Possible measures: order-line count and distinct products purchased.
+
+3. gold_order_summary
+   Grain: one row per order.
+   Possible measures: basket size and product-line counts.
+
+4. gold_reorder_analysis
+   Grain: a documented product or product-category aggregation.
+   Possible measures: total product lines and reordered product lines.
+
+5. gold_order_time_analysis
+   Grain: one row per available hour/day combination.
+   Possible measures: order counts.
+
+6. gold_customer_ordering
+   Grain: one row per user.
+   Possible measures: order count and average days between orders,
+   subject to available data.
+
+The final list and exact columns will be fixed after inspecting the
+actual files and confirming the data grain.
+
+======================================================================
+9. THREE-DAY MVP EXECUTION PLAN
+======================================================================
+
+The three-day target is a demonstrable minimum viable project. It is
+not a promise that every advanced cloud and streaming component will
+be production-ready in three days.
+
+DAY 1 - FOUNDATION AND BRONZE
+1. Verify project structure and GitHub setup.
+2. Verify the Instacart files and schemas.
+3. Place source files in data/raw/instacart/.
+4. Install and verify required dependencies.
+5. Implement ingestion.
+6. Convert source CSV files into Bronze Parquet datasets.
+7. Validate the Bronze output.
+Target: Working local ingestion and Bronze layer.
+
+DAY 2 - SILVER AND GOLD
+1. Implement PySpark cleaning.
+2. Validate keys and data quality.
+3. Create Silver datasets.
+4. Implement Gold aggregations.
+5. Validate business metrics.
+Target: Working local Bronze-to-Silver-to-Gold pipeline.
+
+DAY 3 - WAREHOUSE AND DASHBOARD MVP
+1. Define the fact and dimension model.
+2. Set up Snowflake if access is ready.
+3. Load and validate selected Gold data.
+4. Write core analytical SQL.
+5. Build the Streamlit dashboard.
+6. Test the end-to-end local workflow.
+7. Update documentation and prepare the demo.
+Target: Demonstrable local MVP, with cloud integration included where
+access, permissions and time allow.
+
+Kafka, Airflow and full production orchestration are optional extensions
+after the core pipeline is stable.
+
+======================================================================
+10. VALIDATION CHECKLIST
+======================================================================
+
+Project setup:
+[ ] Project folders exist at the project root.
+[ ] .venv is preserved and excluded from Git.
+[ ] README.md and .gitignore are at the project root.
+[ ] GitHub contains source code but no secrets or raw datasets.
+
+Dataset:
+[ ] Actual filenames are verified.
+[ ] Schemas and key relationships are documented.
+[ ] Dataset limitations are understood.
+
+Bronze:
+[ ] All intended source files can be read.
+[ ] Parquet outputs can be read back.
+[ ] Source data is preserved appropriately.
+
+Silver:
+[ ] Data types are correct.
+[ ] Duplicate handling is documented.
+[ ] Key relationships are validated.
+[ ] Quality checks pass or exceptions are documented.
+
+Gold:
+[ ] Dataset grain is defined.
+[ ] Aggregations are validated.
+[ ] Business metrics are not misrepresented.
+
+Cloud and warehouse:
+[ ] S3 access is private and approved.
+[ ] AWS costs are monitored.
+[ ] Snowflake tables and queries are validated.
+[ ] Credentials are not stored in Git.
+
+Dashboard and delivery:
+[ ] Dashboard metrics match analytical outputs.
+[ ] Setup instructions are documented.
+[ ] Architecture and limitations are documented.
+[ ] Project demonstration is prepared.
+
+======================================================================
+11. WORKING METHOD
+======================================================================
+
+Implementation will proceed one verified step at a time:
+
+1. Inspect the current project state.
+2. Complete one phase or small task.
+3. Explain the purpose of the task.
+4. Provide the exact file path and code.
+5. Provide the exact PowerShell command.
+6. Run the command and inspect the output.
+7. Fix errors before continuing.
+8. Record completed work and update documentation.
+
+Do not assume a task is complete just because code has been written.
+A task is complete only after it has been executed and its output has
+been checked.
+
+======================================================================
+12. FINAL EXPECTED OUTCOME
+======================================================================
+
+At completion, DataFlow 360 should demonstrate:
+
+- A structured end-to-end data pipeline.
+- Dataset inspection and ingestion.
+- Bronze, Silver and Gold Medallion layers.
+- PySpark-based data transformation.
+- Parquet storage.
+- AWS S3 data lake integration.
+- AWS Glue integration where feasible and approved.
+- Snowflake warehouse and dimensional modelling.
+- SQL-based analytical queries.
+- An interactive Streamlit dashboard.
+- Data-quality checks and project documentation.
+
+The project should be explainable and reproducible. Every implemented
+component should have a clear role, and any optional or incomplete
+component should be labelled honestly as a future extension.
+
+END OF DOCUMENT
