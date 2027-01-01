@@ -4,7 +4,7 @@
 
 **DataFlow 360** is an end-to-end e-commerce data engineering and analytics platform designed around the **Medallion Architecture** (`Raw -> Bronze -> Silver -> Gold`). It establishes a clean, modular foundation for ingesting raw e-commerce datasets (such as the Instacart dataset), transforming and enriching data with distributed processing, modeling analytical tables with SQL, validating data quality, and surfacing insights through an interactive dashboard.
 
-> **Status:** Initial project scaffolding complete. Modules are intentionally empty starter files and will be implemented phase by phase.
+> **Status** Local processing through [Phase 4 Silver](docs/phase4_silver_layer.md) is implemented. Gold, warehouse and dashboard work remain planned.
 
 ---
 
@@ -37,7 +37,7 @@ flowchart LR
 | :--- | :--- | :--- |
 | **Raw** | `data/raw/instacart/` | Original, immutable source files (excluded from Git) |
 | **Bronze** | `data/bronze/` | Raw data ingested into structured, queryable storage |
-| **Silver** | `data/silver/` | Cleaned, deduplicated, typed, and enriched datasets |
+| **Silver** | `data/silver/` | Typed, key-validated and enriched datasets |
 | **Gold** | `data/gold/` | Curated analytical marts and aggregated KPIs |
 
 ---
@@ -89,7 +89,7 @@ DataFlow-360/
 ├── docs/
 │   └── architecture.md          # Detailed architecture documentation
 │
-├── requirements.txt             # Project Python dependencies (to be populated)
+├── requirements.txt             # Pinned Python dependencies
 ├── README.md                    # Project overview and documentation
 └── .gitignore                   # Git exclusions (env, IDE, AWS, datasets)
 ```
@@ -98,13 +98,15 @@ DataFlow-360/
 
 ## Implementation Phases
 
-1. **Phase 1 — Project Setup** *(Current)*: Repository layout, documentation shell, and Git exclusions.
-2. **Phase 2 — Data Ingestion:** Dataset inspection (`inspect_dataset.py`) and Bronze ingestion (`ingest_data.py`).
-3. **Phase 3 — Spark Transformations:** Silver cleaning/enrichment (`silver_transform.py`) and Gold aggregations (`gold_transform.py`).
-4. **Phase 4 — SQL Modeling & Analytics:** Schema definitions (`schema.sql`) and analytical queries (`analytics.sql`).
-5. **Phase 5 — Data Quality Testing:** Automated quality checks (`test_data_quality.py`).
-6. **Phase 6 — Analytics Dashboard:** Interactive reporting UI (`dashboard.py`).
-7. **Phase 7 — Architecture & Final Documentation:** Detailed design notes (`docs/architecture.md`).
+1. Project setup and version control
+2. [Dataset inspection](docs/phase2_dataset_inspection.md)
+3. [Bronze ingestion](docs/phase3_data_ingestion_bronze.md)
+4. [Silver cleaning and validation](docs/phase4_silver_layer.md)
+5. Gold business transformations
+6. Snowflake and dimensional modelling
+7. AWS Glue and cloud integration
+8. Streamlit dashboard
+9. Testing, documentation and demonstration
 
 ---
 
@@ -121,4 +123,4 @@ DataFlow-360/
    ```powershell
    .\.venv\Scripts\Activate.ps1
    ```
-2. Dependencies will be listed in `requirements.txt` and installed as each implementation phase begins.
+2. Install dependencies with `python -m pip install -r requirements.txt` in a fresh environment. Follow the linked phase guides in order. Silver requires a working Java installation.
