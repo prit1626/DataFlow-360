@@ -4,7 +4,7 @@
 
 **DataFlow 360** is an end-to-end e-commerce data engineering and analytics platform designed around the **Medallion Architecture** (`Raw -> Bronze -> Silver -> Gold`). It establishes a clean, modular foundation for ingesting raw e-commerce datasets (such as the Instacart dataset), transforming and enriching data with distributed processing, modeling analytical tables with SQL, validating data quality, and surfacing insights through an interactive dashboard.
 
-> **Status** Local processing through [Phase 4 Silver](docs/phase4_silver_layer.md) is implemented. Gold, warehouse and dashboard work remain planned.
+> **Status** Local processing through [Phase 5 Gold](docs/phase5_gold_layer.md) is validated. Warehouse and dashboard work remain planned.
 
 ---
 
@@ -102,7 +102,7 @@ DataFlow-360/
 2. [Dataset inspection](docs/phase2_dataset_inspection.md)
 3. [Bronze ingestion](docs/phase3_data_ingestion_bronze.md)
 4. [Silver cleaning and validation](docs/phase4_silver_layer.md)
-5. Gold business transformations
+5. [Gold business transformations](docs/phase5_gold_layer.md) and [metric definitions](docs/gold_data_dictionary.md)
 6. Snowflake and dimensional modelling
 7. AWS Glue and cloud integration
 8. Streamlit dashboard
